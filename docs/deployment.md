@@ -44,7 +44,7 @@ nginx sends these headers on every response, error responses included:
 
 `apache.conf` is the reference virtual host for `md2.dev-it.app`, maintained by hand and not deployed by CI. Port 80 serves the Certbot ACME webroot and redirects everything else to HTTPS with a 301. Port 443 terminates TLS (Let's Encrypt, TLS 1.2 and above, HTTP/2), sets `Strict-Transport-Security`, and proxies `/` to `http://127.0.0.1:4346/`. Required modules: `http2 ssl rewrite proxy proxy_http headers`.
 
-`4346` is `FRONT_PORT`, distinct from the API's `4345`. It is recorded in `apache.conf` and in the `ENV_PROD` secret: keep both in sync when changing either. Apache sets no other security header, so the headers of nginx reach the browser unchanged.
+`4346` is `FRONT_PORT`, distinct from the API's `4345`. It is recorded in `apache.conf`, `.env.prod.example` and the `ENV_PROD` secret: keep the three in sync when changing any of them. Apache sets no other security header, so the headers of nginx reach the browser unchanged.
 
 ## Continuous deployment
 
@@ -58,17 +58,17 @@ nginx sends these headers on every response, error responses included:
 
 ### Secrets
 
-| Secret               | Content                                                                                           |
-| -------------------- | ------------------------------------------------------------------------------------------------- |
-| `DOCKERHUB_USERNAME` | Docker Hub account pushing `docker.io/lalbaanthony/md2-front`                                     |
-| `DOCKERHUB_TOKEN`    | Docker Hub access token                                                                           |
-| `SSH_HOST`           | production host                                                                                   |
-| `SSH_PORT`           | SSH port of the production host                                                                   |
-| `SSH_USER`           | deployment user, allowed to run `docker compose`                                                  |
-| `SSH_PRIVATE_KEY`    | private key of that user                                                                          |
-| `ENV_PROD`           | the full production `.env`, shaped like `.env.example`, without `IMAGE_TAG` and `VITE_APP_COMMIT` |
+| Secret               | Content                                                       |
+| -------------------- | ------------------------------------------------------------- |
+| `DOCKERHUB_USERNAME` | Docker Hub account pushing `docker.io/lalbaanthony/md2-front` |
+| `DOCKERHUB_TOKEN`    | Docker Hub access token                                       |
+| `SSH_HOST`           | production host                                               |
+| `SSH_PORT`           | SSH port of the production host                               |
+| `SSH_USER`           | deployment user, allowed to run `docker compose`              |
+| `SSH_PRIVATE_KEY`    | private key of that user                                      |
+| `ENV_PROD`           | the full production `.env`, shaped like `.env.prod.example`   |
 
-Production values of `ENV_PROD`: `FRONT_PORT=4346`, `VITE_API_BASE_URL=https://md2-api.dev-it.app`, `VITE_MAX_REQUEST_BYTES` equal to the API's `MAX_MARKDOWN_BYTES` (`2000000`), `IMAGE_REGISTRY=docker.io/lalbaanthony`. Compose interpolates every service whatever the profile, so `API_PORT` and `MD2_API_TAG` must be present too, even though the `api` service never runs in production.
+`.env.prod.example` holds the production values of `ENV_PROD`: `FRONT_PORT=4346`, `VITE_API_BASE_URL=https://md2-api.dev-it.app`, `VITE_MAX_REQUEST_BYTES` equal to the API's `MAX_MARKDOWN_BYTES` (`2000000`), `IMAGE_REGISTRY=docker.io/lalbaanthony`. It has no `IMAGE_TAG` and no `VITE_APP_COMMIT`: CI appends both, set to the commit. Compose interpolates every service whatever the profile, so `API_PORT` and `MD2_API_TAG` are present too, even though the `api` service never runs in production.
 
 ## Rollback
 

@@ -20,7 +20,7 @@ on:
         default: false
     secrets:
       ENV_PROD:
-        description: Full production .env, shaped like .env.example, without IMAGE_TAG and VITE_APP_COMMIT.
+        description: Full production .env, shaped like .env.prod.example.
         required: false
       DOCKERHUB_USERNAME:
         description: Docker Hub account used to push the image.

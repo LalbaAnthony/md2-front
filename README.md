@@ -34,7 +34,7 @@ Git hooks live in `.githooks/` and are activated by `npm run prepare` (run autom
 
 ## Configuration
 
-Every variable of `docker-compose.yml` is listed in `.env.example` with a working development value. The `VITE_*` variables are inlined into the bundle at build time and are public. `VITE_MAX_REQUEST_BYTES` must equal the API's `MAX_MARKDOWN_BYTES`.
+Every variable of `docker-compose.yml` is listed in `.env.example` with a working development value. `.env.prod.example` holds the production values, the shape of the `ENV_PROD` deployment secret (`docs/deployment.md`). The `VITE_*` variables are inlined into the bundle at build time and are public. `VITE_MAX_REQUEST_BYTES` must equal the API's `MAX_MARKDOWN_BYTES`.
 
 ## Documentation
 
