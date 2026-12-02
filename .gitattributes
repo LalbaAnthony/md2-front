@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
+*.docx binary
+
+.githooks/pre-commit text eol=lf
+.githooks/commit-msg text eol=lf
