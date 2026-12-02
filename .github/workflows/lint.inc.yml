@@ -1,0 +1,27 @@
+name: lint
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        description: Node.js version used to run the linters.
+        required: false
+        type: string
+        default: "26"
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run check:charset

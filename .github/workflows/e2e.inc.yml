@@ -1,0 +1,40 @@
+name: e2e
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        description: Node.js version used to build and serve the application.
+        required: false
+        type: string
+        default: "26"
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    env:
+      VITE_API_BASE_URL: http://localhost:3000
+      VITE_MAX_REQUEST_BYTES: "2000000"
+      VITE_APP_COMMIT: local
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - run: npm run build
+      - run: npm run test:e2e
+      - name: Upload the Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

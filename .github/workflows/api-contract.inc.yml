@@ -1,0 +1,26 @@
+name: api-contract
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        description: Node.js version used to generate the contract types.
+        required: false
+        type: string
+        default: "26"
+
+permissions:
+  contents: read
+
+jobs:
+  api-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+      - run: npm ci
+      - name: Compare the committed contract with the production API
+        run: npm run api:types:check

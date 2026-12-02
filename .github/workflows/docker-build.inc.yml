@@ -1,0 +1,163 @@
+name: docker-build
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        description: Node.js version used to compute the expected script hash of index.html.
+        required: false
+        type: string
+        default: "26"
+      production-env:
+        description: Build with the production values of the ENV_PROD secret instead of .env.example.
+        required: false
+        type: boolean
+        default: false
+      push:
+        description: Push the smoke tested image as sha-<commit> and latest.
+        required: false
+        type: boolean
+        default: false
+    secrets:
+      ENV_PROD:
+        description: Full production .env, shaped like .env.example, without IMAGE_TAG and VITE_APP_COMMIT.
+        required: false
+      DOCKERHUB_USERNAME:
+        description: Docker Hub account used to push the image.
+        required: false
+      DOCKERHUB_TOKEN:
+        description: Docker Hub access token used to push the image.
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  docker-build:
+    runs-on: ubuntu-latest
+    env:
+      BASE_URL: http://127.0.0.1:8080
+      CONTAINER: md2-front-ci
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node-version }}
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Write the env file from .env.example
+        if: ${{ !inputs.production-env }}
+        run: cp .env.example .env
+
+      - name: Write the env file from the ENV_PROD secret
+        if: ${{ inputs.production-env }}
+        env:
+          ENV_PROD: ${{ secrets.ENV_PROD }}
+        run: |
+          if [ -z "${ENV_PROD}" ]; then
+            echo "::error::The ENV_PROD secret is empty."
+            exit 1
+          fi
+          printf '%s\n' "${ENV_PROD}" > .env
+          printf 'VITE_APP_COMMIT=%s\nIMAGE_TAG=sha-%s\n' "${GITHUB_SHA::7}" "${GITHUB_SHA::7}" >> .env
+
+      - name: Build the production image
+        run: docker compose --profile prod build --pull front-prod
+
+      - name: Resolve the image name
+        id: image
+        run: |
+          IMAGE="$(docker compose --profile prod config --images front-prod)"
+          REPOSITORY="${IMAGE%:*}"
+          echo "image=${IMAGE}" >> "${GITHUB_OUTPUT}"
+          echo "repository=${REPOSITORY}" >> "${GITHUB_OUTPUT}"
+
+      - name: Start the production image read only
+        run: >
+          docker run --detach --name "${CONTAINER}"
+          --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges
+          --publish 127.0.0.1:8080:8080 "${{ steps.image.outputs.image }}"
+
+      - name: Probe /healthz
+        run: |
+          for attempt in $(seq 1 30); do
+            if [ "$(curl --fail --silent "${BASE_URL}/healthz")" = "ok" ]; then
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs "${CONTAINER}"
+          exit 1
+
+      - name: Check the security and caching headers
+        run: |
+          set -euo pipefail
+          SCRIPT_HASH="$(node tools/inline-script-hash.mjs index.html)"
+          ASSET="$(curl --fail --silent "${BASE_URL}/" | grep -o '/assets/[^"]*\.js' | head -n 1 || true)"
+          if [ -z "${ASSET}" ]; then
+            echo "::error::The served index.html references no /assets/*.js file."
+            exit 1
+          fi
+          FAILED=0
+          header_of() {
+            printf '%s\n' "$1" | tr -d '\r' | awk -v name="$2" '
+              index(tolower($0), tolower(name) ":") == 1 { sub(/^[^:]*:[ ]*/, ""); print; exit }
+            '
+          }
+          expect_header() {
+            local path="$1" headers="$2" name="$3" expected="$4" actual
+            actual="$(header_of "${headers}" "${name}")"
+            if [ "${actual}" != "${expected}" ]; then
+              echo "::error::${path}: ${name} is '${actual}', expected '${expected}'."
+              FAILED=1
+            fi
+          }
+          check_security_headers() {
+            local path="$1" headers csp
+            headers="$(curl --silent --show-error --output /dev/null --dump-header - "${BASE_URL}${path}")"
+            if ! printf '%s' "${headers}" | head -n 1 | grep -q " 200"; then
+              echo "::error::${path} did not answer 200."
+              FAILED=1
+            fi
+            csp="$(header_of "${headers}" "Content-Security-Policy")"
+            case "${csp}" in
+              "default-src 'none'; script-src 'self' ${SCRIPT_HASH};"*) ;;
+              *) echo "::error::${path}: Content-Security-Policy is '${csp}', it must start with default-src 'none' and allow ${SCRIPT_HASH}."; FAILED=1 ;;
+            esac
+            expect_header "${path}" "${headers}" "X-Content-Type-Options" "nosniff"
+            expect_header "${path}" "${headers}" "Referrer-Policy" "strict-origin-when-cross-origin"
+            expect_header "${path}" "${headers}" "Permissions-Policy" "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+            expect_header "${path}" "${headers}" "Cross-Origin-Opener-Policy" "same-origin"
+            LAST_HEADERS="${headers}"
+          }
+          check_security_headers "/"
+          expect_header "/" "${LAST_HEADERS}" "Cache-Control" "no-cache"
+          check_security_headers "${ASSET}"
+          expect_header "${ASSET}" "${LAST_HEADERS}" "Cache-Control" "public, max-age=31536000, immutable"
+          check_security_headers "/legal"
+          expect_header "/legal" "${LAST_HEADERS}" "Cache-Control" "no-cache"
+          check_security_headers "/healthz"
+          exit "${FAILED}"
+
+      - name: Stop the production image
+        if: always()
+        run: docker rm --force "${CONTAINER}" || true
+
+      - uses: docker/login-action@v4
+        if: ${{ inputs.push }}
+        with:
+          registry: docker.io
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Push the smoke tested image
+        if: ${{ inputs.push }}
+        env:
+          IMAGE: ${{ steps.image.outputs.image }}
+          REPOSITORY: ${{ steps.image.outputs.repository }}
+        run: |
+          SHA_TAG="${REPOSITORY}:sha-${GITHUB_SHA::7}"
+          docker tag "${IMAGE}" "${SHA_TAG}"
+          docker tag "${IMAGE}" "${REPOSITORY}:latest"
+          docker push "${SHA_TAG}"
+          docker push "${REPOSITORY}:latest"

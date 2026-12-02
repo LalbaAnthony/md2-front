@@ -1,0 +1,82 @@
+name: ci
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        description: Node.js version used by every job.
+        required: false
+        type: string
+        default: "26"
+      production-env:
+        description: Build the production image with the ENV_PROD secret instead of .env.example.
+        required: false
+        type: boolean
+        default: false
+      push:
+        description: Push the smoke tested production image as sha-<commit> and latest.
+        required: false
+        type: boolean
+        default: false
+    secrets:
+      ENV_PROD:
+        description: Full production .env, required when production-env is true.
+        required: false
+      DOCKERHUB_USERNAME:
+        description: Docker Hub account, required when push is true.
+        required: false
+      DOCKERHUB_TOKEN:
+        description: Docker Hub access token, required when push is true.
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    uses: ./.github/workflows/lint.inc.yml
+    with:
+      node-version: ${{ inputs.node-version }}
+
+  typecheck:
+    needs: lint
+    uses: ./.github/workflows/typecheck.inc.yml
+    with:
+      node-version: ${{ inputs.node-version }}
+
+  unit:
+    needs: typecheck
+    uses: ./.github/workflows/unit.inc.yml
+    with:
+      node-version: ${{ inputs.node-version }}
+
+  api-contract:
+    needs: unit
+    uses: ./.github/workflows/api-contract.inc.yml
+    with:
+      node-version: ${{ inputs.node-version }}
+
+  e2e:
+    needs: api-contract
+    uses: ./.github/workflows/e2e.inc.yml
+    with:
+      node-version: ${{ inputs.node-version }}
+
+  audit:
+    needs: e2e
+    uses: ./.github/workflows/audit.inc.yml
+    with:
+      node-version: ${{ inputs.node-version }}
+      audit-level: critical
+
+  docker-build:
+    needs: audit
+    uses: ./.github/workflows/docker-build.inc.yml
+    with:
+      node-version: ${{ inputs.node-version }}
+      production-env: ${{ inputs.production-env }}
+      push: ${{ inputs.push }}
+    secrets:
+      ENV_PROD: ${{ secrets.ENV_PROD }}
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
