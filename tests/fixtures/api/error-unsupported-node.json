@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "UNSUPPORTED_NODE",
+    "message": "Unsupported markdown node: html",
+    "details": { "nodeType": "html" },
+    "requestId": "b7c06f04-4d60-4d37-afb4-00b5a9244a98"
+  }
+}

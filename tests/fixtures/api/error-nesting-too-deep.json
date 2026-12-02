@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "NESTING_TOO_DEEP",
+    "message": "The document nests blocks deeper than the allowed limit.",
+    "details": { "maxDepth": 100 },
+    "requestId": "1c2d3e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f"
+  }
+}

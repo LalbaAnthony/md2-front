@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "OVERLOADED",
+    "message": "The service is overloaded, retry later.",
+    "details": { "retryAfterSeconds": 5 },
+    "requestId": "9e0f1a2b-3c4d-4e5f-8071-8293a4b5c6d7"
+  }
+}

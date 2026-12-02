@@ -1,0 +1,36 @@
+{
+  "themes": [
+    {
+      "id": "default",
+      "label": "Default",
+      "description": "Sober A4 layout, 11 pt sans serif body, no title page and no table of contents.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "hash": "9d3daaefb95a73ad644d0d80ff0f6fe5c35d8e5ac0da7c8402ee694566527423"
+    },
+    {
+      "id": "corporate",
+      "label": "Corporate",
+      "description": "Title page, running header and footer, accented headings with a rule, striped tables.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "hash": "7cb8b8e22db049f6a0113abe896f4aaa5b2e1a58da0309bcebdd9d65db6f5624"
+    },
+    {
+      "id": "academic",
+      "label": "Academic",
+      "description": "Serif body at twelve points, double leading, justified text, numbered headings and footnotes.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "hash": "50404cf9d0ada304bbabc05921fed116ae4fe5e0e36743d78bce8c6dcffe89a5"
+    },
+    {
+      "id": "technical",
+      "label": "Technical",
+      "description": "Dense ten point body, narrow margins, numbered code blocks with a language label, coloured callouts.",
+      "version": "1.0.0",
+      "origin": "builtin",
+      "hash": "2d995e4eb100c2bef1b49648ab8c61d73fb772fe343207a2537376d4eb75395f"
+    }
+  ]
+}

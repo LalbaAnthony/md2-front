@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "FORMAT_NOT_FOUND",
+    "message": "Unknown or disabled output format: pdf",
+    "details": { "requested": "pdf", "available": ["docx"] },
+    "requestId": "a2bf18cc-b18a-453e-a168-9fd42749376b"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "CONVERSION_TIMEOUT",
+    "message": "Conversion exceeded the time limit.",
+    "details": { "timeoutMs": 30000 },
+    "requestId": "7c8d9e0f-1a2b-4c3d-8e5f-60718293a4b5"
+  }
+}

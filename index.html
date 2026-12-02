@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Convert Markdown into styled Word documents." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>md2</title>
+    <script>
+      {
+        const query = window.matchMedia("(prefers-color-scheme: dark)");
+        let saved = "system";
+        try {
+          saved = window.localStorage.getItem("md2-front:appearance");
+        } catch (unavailable) {}
+        const dark = saved === "dark" || (saved !== "light" && query.matches);
+        document.documentElement.classList.toggle("dark", dark);
+      }
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "PAYLOAD_TOO_LARGE",
+    "message": "Request body is too large.",
+    "details": { "limitBytes": 2000000 },
+    "requestId": "0b8f3f8e-3b9e-4f53-9d1c-1c1e0f6a2a10"
+  }
+}

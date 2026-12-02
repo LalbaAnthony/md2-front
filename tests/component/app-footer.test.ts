@@ -1,0 +1,62 @@
+import { enableAutoUnmount, flushPromises, mount } from "@vue/test-utils";
+import { afterEach, describe, expect, it } from "vitest";
+import AppFooter from "../../src/components/AppFooter.vue";
+import { API_REPOSITORY_URL, FRONT_REPOSITORY_URL } from "../../src/constants";
+import { memoryRouter } from "../helpers/component-router";
+import { normalizedText, rootElement } from "../helpers/component-queries";
+
+enableAutoUnmount(afterEach);
+
+const mountFooter = async () => {
+  const router = await memoryRouter("/");
+  const wrapper = mount(AppFooter, { global: { plugins: [router] } });
+  return { router, wrapper };
+};
+
+const linkNamed = (root: Element, name: string): HTMLAnchorElement => {
+  const link = Array.from(root.querySelectorAll("a")).find(
+    (anchor) => normalizedText(anchor) === name,
+  );
+  if (link === undefined) {
+    throw new Error(`No link is named ${name}.`);
+  }
+  return link;
+};
+
+describe("AppFooter", () => {
+  it("is a footer holding a navigation landmark labelled Site", async () => {
+    const { wrapper } = await mountFooter();
+    expect(rootElement(wrapper).tagName).toBe("FOOTER");
+    expect(wrapper.get("nav").attributes("aria-label")).toBe("Site");
+  });
+
+  it("links to the legal notice and the privacy page", async () => {
+    const { wrapper } = await mountFooter();
+    expect(linkNamed(rootElement(wrapper), "Legal notice").getAttribute("href")).toBe("/legal");
+    expect(linkNamed(rootElement(wrapper), "Privacy").getAttribute("href")).toBe("/privacy");
+  });
+
+  it("navigates to the legal notice in the application", async () => {
+    const { router, wrapper } = await mountFooter();
+    linkNamed(rootElement(wrapper), "Legal notice").click();
+    await flushPromises();
+    expect(router.currentRoute.value.path).toBe("/legal");
+  });
+
+  it.each([
+    ["Source code of md2-front (opens GitHub)", FRONT_REPOSITORY_URL],
+    ["Source code of md2-api (opens GitHub)", API_REPOSITORY_URL],
+  ])("links %s to its repository, in the same tab, with the external icon", async (name, url) => {
+    const { wrapper } = await mountFooter();
+    const link = linkNamed(rootElement(wrapper), name);
+    expect(link.getAttribute("href")).toBe(url);
+    expect(link.getAttribute("target")).toBeNull();
+    expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+    expect(link.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+  });
+
+  it("shows the version and the commit of the build", async () => {
+    const { wrapper } = await mountFooter();
+    expect(wrapper.get("p").text()).toBe("Version 0.1.0 (local)");
+  });
+});

@@ -1,0 +1,306 @@
+{
+  "theme": {
+    "id": "academic",
+    "label": "Academic",
+    "description": "Serif body at twelve points, double leading, justified text, numbered headings and footnotes.",
+    "version": "1.0.0",
+    "page": {
+      "size": { "width": 11906, "height": 16838 },
+      "orientation": "portrait",
+      "margin": {
+        "top": 1814,
+        "right": 1814,
+        "bottom": 1814,
+        "left": 1814,
+        "header": 709,
+        "footer": 709,
+        "gutter": 0
+      },
+      "columns": null
+    },
+    "type": {
+      "body": { "name": "Cambria", "fallback": ["Caladea", "Liberation Serif", "serif"] },
+      "heading": { "name": "Cambria", "fallback": ["Caladea", "Liberation Serif", "serif"] },
+      "mono": {
+        "name": "Consolas",
+        "fallback": ["Liberation Mono", "DejaVu Sans Mono", "monospace"]
+      },
+      "baseSize": 12,
+      "scale": 1.15,
+      "leading": 2,
+      "hyphenation": true
+    },
+    "color": {
+      "text": "111111",
+      "muted": "555555",
+      "accent": "3B3B6D",
+      "link": "3B3B6D",
+      "linkVisited": "6B4E8C",
+      "rule": "AAAAAA",
+      "codeBackground": "F5F5F5",
+      "codeForeground": "1A1A1A",
+      "codeBorder": "E0E0E0",
+      "inlineCodeBackground": "F0F0F0",
+      "inlineCodeForeground": "9C2C2C",
+      "quoteBar": "C8C8C8",
+      "quoteForeground": "4A4A4A",
+      "quoteBackground": null,
+      "tableHeaderBackground": "FFFFFF",
+      "tableHeaderForeground": "1A1A1A",
+      "tableStripe": null,
+      "tableBorder": "AAAAAA",
+      "callout": {
+        "info": "2F5D8C",
+        "warning": "9A6A00",
+        "danger": "9C2C2C",
+        "success": "2E6B3E",
+        "note": "5A5A5A"
+      }
+    },
+    "heading": [
+      {
+        "size": 16,
+        "bold": true,
+        "italic": false,
+        "color": "111111",
+        "font": { "name": "Cambria", "fallback": ["Caladea", "Liberation Serif", "serif"] },
+        "transform": "none",
+        "letterSpacing": 0,
+        "spaceBefore": 18,
+        "spaceAfter": 6,
+        "lineHeight": 1.3,
+        "keepWithNext": true,
+        "keepLinesTogether": true,
+        "pageBreakBefore": false,
+        "outlineLevel": 0,
+        "ruleBelow": null,
+        "numbered": true,
+        "align": "left"
+      },
+      {
+        "size": 14,
+        "bold": true,
+        "italic": false,
+        "color": "111111",
+        "font": { "name": "Cambria", "fallback": ["Caladea", "Liberation Serif", "serif"] },
+        "transform": "none",
+        "letterSpacing": 0,
+        "spaceBefore": 14,
+        "spaceAfter": 6,
+        "lineHeight": 1.3,
+        "keepWithNext": true,
+        "keepLinesTogether": true,
+        "pageBreakBefore": false,
+        "outlineLevel": 1,
+        "ruleBelow": null,
+        "numbered": true,
+        "align": "left"
+      },
+      {
+        "size": 12.5,
+        "bold": true,
+        "italic": false,
+        "color": "111111",
+        "font": { "name": "Cambria", "fallback": ["Caladea", "Liberation Serif", "serif"] },
+        "transform": "none",
+        "letterSpacing": 0,
+        "spaceBefore": 12,
+        "spaceAfter": 6,
+        "lineHeight": 1.3,
+        "keepWithNext": true,
+        "keepLinesTogether": true,
+        "pageBreakBefore": false,
+        "outlineLevel": 2,
+        "ruleBelow": null,
+        "numbered": true,
+        "align": "left"
+      },
+      {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "color": "111111",
+        "font": { "name": "Cambria", "fallback": ["Caladea", "Liberation Serif", "serif"] },
+        "transform": "none",
+        "letterSpacing": 0,
+        "spaceBefore": 10,
+        "spaceAfter": 6,
+        "lineHeight": 1.3,
+        "keepWithNext": true,
+        "keepLinesTogether": true,
+        "pageBreakBefore": false,
+        "outlineLevel": 3,
+        "ruleBelow": null,
+        "numbered": true,
+        "align": "left"
+      },
+      {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "color": "111111",
+        "font": { "name": "Cambria", "fallback": ["Caladea", "Liberation Serif", "serif"] },
+        "transform": "none",
+        "letterSpacing": 0,
+        "spaceBefore": 9,
+        "spaceAfter": 6,
+        "lineHeight": 1.3,
+        "keepWithNext": true,
+        "keepLinesTogether": true,
+        "pageBreakBefore": false,
+        "outlineLevel": 4,
+        "ruleBelow": null,
+        "numbered": true,
+        "align": "left"
+      },
+      {
+        "size": 12,
+        "bold": true,
+        "italic": false,
+        "color": "111111",
+        "font": { "name": "Cambria", "fallback": ["Caladea", "Liberation Serif", "serif"] },
+        "transform": "none",
+        "letterSpacing": 0,
+        "spaceBefore": 8,
+        "spaceAfter": 6,
+        "lineHeight": 1.3,
+        "keepWithNext": true,
+        "keepLinesTogether": true,
+        "pageBreakBefore": false,
+        "outlineLevel": 5,
+        "ruleBelow": null,
+        "numbered": true,
+        "align": "left"
+      }
+    ],
+    "paragraph": {
+      "align": "justify",
+      "spaceBefore": 0,
+      "spaceAfter": 0,
+      "lineHeight": 2,
+      "firstLineIndent": 454,
+      "widowControl": true
+    },
+    "quote": {
+      "indentLeft": 680,
+      "indentRight": 680,
+      "barWidth": 0,
+      "barColor": "AAAAAA",
+      "italic": true,
+      "fontSize": 11,
+      "spaceBefore": 8,
+      "spaceAfter": 8,
+      "padding": 170
+    },
+    "code": {
+      "fontSize": 9.5,
+      "lineHeight": 1.25,
+      "padding": 170,
+      "showLineNumbers": false,
+      "lineNumberColor": "6B6B6B",
+      "showLanguageLabel": false,
+      "wrap": false,
+      "tabWidth": 4
+    },
+    "list": {
+      "bulletGlyphs": ["-", "-", "-"],
+      "orderedFormats": ["decimal", "lowerLetter", "lowerRoman"],
+      "orderedSuffix": ".",
+      "indentStep": 397,
+      "hanging": 283,
+      "spaceBetweenItems": 2,
+      "spaceAfterList": 8,
+      "taskGlyphs": { "checked": "[x]", "unchecked": "[ ]" }
+    },
+    "table": {
+      "headerBold": true,
+      "repeatHeaderRow": true,
+      "cellPaddingX": 113,
+      "cellPaddingY": 57,
+      "borderWidth": 4,
+      "borderStyle": "single",
+      "horizontalRulesOnly": true,
+      "stripes": false,
+      "fontSize": 11,
+      "align": "center",
+      "minColumnWidth": 680
+    },
+    "figure": {
+      "align": "center",
+      "maxWidthRatio": 1,
+      "spaceBefore": 8,
+      "spaceAfter": 8,
+      "border": null
+    },
+    "caption": {
+      "position": "below",
+      "figurePrefix": "Figure",
+      "tablePrefix": "Table",
+      "separator": ". ",
+      "fontSize": 10,
+      "italic": true,
+      "color": "555555",
+      "align": "center"
+    },
+    "callout": {
+      "padding": 170,
+      "barWidth": 24,
+      "showLabel": true,
+      "labels": {
+        "info": "Note",
+        "warning": "Warning",
+        "danger": "Caution",
+        "success": "Success",
+        "note": "Remark"
+      },
+      "titleBold": true,
+      "tintedBackground": true
+    },
+    "footnote": { "fontSize": 10, "separatorWidth": 4, "numberFormat": "decimal" },
+    "tableOfContents": {
+      "enabled": true,
+      "title": "Table of contents",
+      "depth": 3,
+      "hyperlinks": true,
+      "showPageNumbers": true,
+      "tabLeader": "dot",
+      "pageBreakAfter": true
+    },
+    "chrome": {
+      "header": null,
+      "footer": {
+        "enabled": true,
+        "slots": [{ "kind": "empty" }, { "kind": "pageNumber" }, { "kind": "empty" }],
+        "fontSize": 10,
+        "color": "555555",
+        "rule": null,
+        "differentFirstPage": false,
+        "differentOddEven": false
+      },
+      "titlePage": null
+    },
+    "syntax": {
+      "keyword": { "foreground": "8250DF", "bold": false, "italic": false },
+      "string": { "foreground": "0A7B34", "bold": false, "italic": false },
+      "number": { "foreground": "0550AE", "bold": false, "italic": false },
+      "comment": { "foreground": "6E7781", "bold": false, "italic": true },
+      "function": { "foreground": "8250DF", "bold": false, "italic": false },
+      "type": { "foreground": "953800", "bold": false, "italic": false },
+      "variable": { "foreground": "1A1A1A", "bold": false, "italic": false },
+      "operator": { "foreground": "0550AE", "bold": false, "italic": false },
+      "punctuation": { "foreground": "57606A", "bold": false, "italic": false },
+      "constant": { "foreground": "0550AE", "bold": false, "italic": false },
+      "tag": { "foreground": "116329", "bold": false, "italic": false },
+      "attribute": { "foreground": "0550AE", "bold": false, "italic": false },
+      "plain": { "foreground": "1A1A1A", "bold": false, "italic": false }
+    },
+    "formats": {}
+  },
+  "metrics": { "contentWidth": 8278, "contentHeight": 13210 },
+  "caveats": {
+    "docx": [
+      "The table of contents is a field, it shows as empty until the reader refreshes the fields.",
+      "Hyphenation is left to the reader, the document carries no hyphenation table."
+    ]
+  }
+}

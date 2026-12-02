@@ -1,0 +1,11 @@
+{
+  "error": {
+    "code": "THEME_NOT_FOUND",
+    "message": "Unknown theme: nope",
+    "details": {
+      "requested": "nope",
+      "available": ["default", "corporate", "academic", "technical"]
+    },
+    "requestId": "391559bd-3fd3-4e84-bc64-acf222143017"
+  }
+}

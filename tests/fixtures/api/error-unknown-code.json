@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "SOMETHING_NEW",
+    "message": "A code this front does not know.",
+    "details": {},
+    "requestId": "b1a2b3c4-5d6e-4f70-8293-a4b5c6d7e8f9"
+  }
+}

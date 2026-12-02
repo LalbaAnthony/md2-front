@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "INTERNAL",
+    "message": "Internal server error.",
+    "details": {},
+    "requestId": "a0f1a2b3-4c5d-4e6f-9182-93a4b5c6d7e8"
+  }
+}

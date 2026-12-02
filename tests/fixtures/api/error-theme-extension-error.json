@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "THEME_EXTENSION_ERROR",
+    "message": "The theme extension is invalid for this format.",
+    "details": { "format": "docx" },
+    "requestId": "6b7c8d9e-0f1a-4b2c-9d4e-5f60718293a4"
+  }
+}

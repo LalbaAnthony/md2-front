@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme static {
+  --color-*: initial;
+  --color-surface: #f3f5f7;
+  --color-surface-raised: #ffffff;
+  --color-surface-sunken: #e7ebef;
+  --color-text: #18212b;
+  --color-text-muted: #4f5b67;
+  --color-border: #c9d1d9;
+  --color-border-strong: #7a8794;
+  --color-accent: #1f5c94;
+  --color-accent-hover: #174a7a;
+  --color-accent-subtle: #e3edf7;
+  --color-on-accent: #ffffff;
+  --color-focus: #1f5c94;
+  --color-danger: #b3261e;
+  --color-danger-hover: #8f1e18;
+  --color-on-danger: #ffffff;
+  --color-danger-surface: #fbeae8;
+  --color-warning: #8a5a00;
+  --color-warning-surface: #fbf0d9;
+  --color-success: #1e6b3a;
+  --color-success-surface: #e5f3e9;
+  --color-selection: #cfe0f1;
+  --color-backdrop: rgb(17 22 28 / 0.5);
+  --color-shadow-tight: rgb(24 33 43 / 0.14);
+  --color-shadow-diffuse: rgb(24 33 43 / 0.16);
+  --color-syntax-heading: #174a7a;
+  --color-syntax-link: #1f5c94;
+  --color-syntax-code: #8a3b12;
+  --color-syntax-quote: #4f5b67;
+  --color-syntax-marker: #5d6975;
+  --color-syntax-meta: #6b5a12;
+  --color-syntax-keyword: #1e6b3a;
+  --color-syntax-string: #8a5a00;
+  --color-syntax-number: #a12a20;
+
+  --font-*: initial;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-*: initial;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.5rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.875rem;
+
+  --spacing: 0.25rem;
+  --min-height-editor: 60dvh;
+
+  --radius-*: initial;
+  --radius-control: 0.25rem;
+  --radius-overlay: 0.5rem;
+
+  --shadow-*: initial;
+  --shadow-overlay:
+    0 1px 2px var(--color-shadow-tight), 0 8px 24px -4px var(--color-shadow-diffuse);
+
+  --transition-duration-control: 120ms;
+  --default-transition-duration: 120ms;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --color-surface: #11161c;
+    --color-surface-raised: #182029;
+    --color-surface-sunken: #0b0f14;
+    --color-text: #e4e9ee;
+    --color-text-muted: #a3afbb;
+    --color-border: #2f3a46;
+    --color-border-strong: #6b7a89;
+    --color-accent: #8bb8e8;
+    --color-accent-hover: #a8cbf0;
+    --color-accent-subtle: #1c3045;
+    --color-on-accent: #0e1f33;
+    --color-focus: #8bb8e8;
+    --color-danger: #f2a49c;
+    --color-danger-hover: #f6bdb6;
+    --color-on-danger: #3a0f0b;
+    --color-danger-surface: #3a1c1a;
+    --color-warning: #e8c27a;
+    --color-warning-surface: #33280f;
+    --color-success: #8fd1a6;
+    --color-success-surface: #13301e;
+    --color-selection: #284868;
+    --color-backdrop: rgb(0 0 0 / 0.65);
+    --color-shadow-tight: rgb(0 0 0 / 0.5);
+    --color-shadow-diffuse: rgb(0 0 0 / 0.45);
+    --color-syntax-heading: #a8cbf0;
+    --color-syntax-link: #8bb8e8;
+    --color-syntax-code: #f0b48a;
+    --color-syntax-quote: #a3afbb;
+    --color-syntax-marker: #93a1af;
+    --color-syntax-meta: #d4c27e;
+    --color-syntax-keyword: #8fd1a6;
+    --color-syntax-string: #e8c27a;
+    --color-syntax-number: #f2a49c;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  ::backdrop {
+    background-color: var(--color-backdrop);
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0s !important;
+      animation: none !important;
+    }
+  }
+}
+
+@utility field-box {
+  display: block;
+  min-height: calc(var(--spacing) * 11);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface-raised);
+  color: var(--color-text);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+
+  &::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    background-color: var(--color-surface-sunken);
+    color: var(--color-text-muted);
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+
+  @media (width >= 64rem) {
+    min-height: calc(var(--spacing) * 9);
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+}
+
+@utility field-select {
+  appearance: none;
+  cursor: pointer;
+  padding-inline-end: calc(var(--spacing) * 10);
+}
