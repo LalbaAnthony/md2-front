@@ -1,0 +1,9 @@
+# syntax=docker/dockerfile:1
+FROM node:26-alpine
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY tools/install-git-hooks.mjs ./tools/install-git-hooks.mjs
+RUN --mount=type=cache,target=/root/.npm npm ci
+COPY . .
+EXPOSE 5173
+CMD ["npm", "run", "dev"]
