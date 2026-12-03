@@ -28,7 +28,7 @@ Run on the production build (`npm run build`, then `npm run preview`), in Firefo
 
 ## Measured contrast
 
-Ratios measured from the tokens of `src/styles/main.css` with the WCAG 2 formula, truncated to two decimals. Threshold 4.5:1 for text, 3:1 for field boundaries and the focus indicator.
+Ratios measured from the tokens of `src/styles/main.css` with the WCAG 2 formula, truncated to two decimals. Threshold 4.5:1 for text, 3:1 for field boundaries, the focus indicator and the edge of the brand mark. The brand mark is a logotype, exempt from 1.4.3 and 1.4.11; its pairs are listed so that a token change keeps it legible. In light mode `accent` reads 1.41:1 against `text`: links are told apart by their underline, never by colour alone (1.4.1).
 
 | Pair                                         | Light | Dark  |
 | -------------------------------------------- | ----- | ----- |
@@ -38,10 +38,12 @@ Ratios measured from the tokens of `src/styles/main.css` with the WCAG 2 formula
 | `text-muted` on `surface`                    | 6.35  | 8.14  |
 | `text-muted` on `surface-raised`             | 6.94  | 7.36  |
 | `text-muted` on `surface-sunken` (disabled)  | 5.79  | 8.60  |
-| `accent` on `surface` (links)                | 6.36  | 8.75  |
-| `accent` on `surface-raised`                 | 6.96  | 7.92  |
-| `on-accent` on `accent` (primary button)     | 6.96  | 8.01  |
-| `on-accent` on `accent-hover`                | 9.14  | 9.87  |
+| `accent` on `surface` (links)                | 10.54 | 11.45 |
+| `accent` on `surface-raised`                 | 11.52 | 10.36 |
+| `accent-hover` on `surface` (hovered link)   | 13.39 | 13.61 |
+| `accent-hover` on `surface-raised`           | 14.63 | 12.30 |
+| `on-accent` on `accent` (primary button)     | 11.52 | 10.48 |
+| `on-accent` on `accent-hover`                | 14.63 | 12.45 |
 | `danger` on `surface-raised`                 | 6.53  | 8.27  |
 | `danger` on `danger-surface`                 | 5.61  | 7.76  |
 | `text` on `danger-surface` (failure message) | 13.96 | 12.63 |
@@ -55,11 +57,11 @@ Ratios measured from the tokens of `src/styles/main.css` with the WCAG 2 formula
 | `success` on `success-surface`               | 5.69  | 8.05  |
 | `border-strong` on `surface-raised` (fields) | 3.67  | 3.73  |
 | `border-strong` on `surface`                 | 3.35  | 4.12  |
-| `focus` on `surface`                         | 6.36  | 8.75  |
-| `focus` on `surface-raised`                  | 6.96  | 7.92  |
-| `focus` on `surface-sunken`                  | 5.81  | 9.26  |
+| `focus` on `surface`                         | 10.54 | 11.45 |
+| `focus` on `surface-raised`                  | 11.52 | 10.36 |
+| `focus` on `surface-sunken`                  | 9.62  | 12.11 |
 | `text` on `accent-subtle` (drop overlay)     | 13.72 | 11.03 |
-| `accent` on `accent-subtle`                  | 5.87  | 6.49  |
+| `accent` on `accent-subtle`                  | 9.73  | 8.49  |
 | `text-muted` on `accent-subtle`              | 5.85  | 6.03  |
 | `surface-raised` on `text` (tooltip)         | 16.26 | 13.45 |
 | `text` on `selection`                        | 12.06 | 7.75  |
@@ -73,6 +75,9 @@ Ratios measured from the tokens of `src/styles/main.css` with the WCAG 2 formula
 | `syntax-keyword` on `surface-raised`         | 6.52  | 9.26  |
 | `syntax-string` on `surface-raised`          | 5.92  | 9.72  |
 | `syntax-number` on `surface-raised`          | 7.32  | 8.27  |
+| `brand-letter` on `brand-tile` (mark)        | 11.52 | 11.52 |
+| `brand-digit` on `brand-tile` (mark)         | 7.26  | 7.26  |
+| `brand-edge` on `surface-raised` (mark edge) | 11.52 | 3.30  |
 
 ## Runs
 

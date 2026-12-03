@@ -29,6 +29,7 @@ Without Docker: Node.js 22 or later, `npm ci`, then `npm run dev` with an `md2-a
 | `npm run check:charset`   | no emoji, en dash or em dash in any tracked file                           |
 | `npm run api:types`       | regenerate `src/types/api-contract.ts` from the production `/openapi.json` |
 | `npm run api:types:check` | fail when the committed contract differs from the production API           |
+| `npm run brand:assets`    | regenerate the PNG icons and the link preview image from the favicon       |
 | `npm test`                | the same Vitest suites as `npm run test:unit`                              |
 | `npm run test:unit`       | unit, component and architecture tests (Vitest)                            |
 | `npm run test:e2e`        | end to end and accessibility tests (Playwright, against `vite preview`)    |
@@ -56,7 +57,7 @@ One environment, production, at `https://md2.dev-it.app`. Every push to `main` r
 | ----------------------- | ------------------------------------------------------------------------- |
 | `docs/architecture.md`  | layers, modules, enforced conventions and the conversion sequence         |
 | `docs/api-contract.md`  | generated contract types and runtime validation                           |
-| `docs/design.md`        | design direction and the values of the design tokens                      |
+| `docs/design.md`        | design direction, the values of the design tokens and the brand mark      |
 | `docs/accessibility.md` | manual accessibility checklist, measured contrast and the record of runs  |
 | `docs/deployment.md`    | production image, nginx, Apache, security headers, deployment, rollback   |
 | `docs/git.md`           | branches, pull requests and commit messages                               |

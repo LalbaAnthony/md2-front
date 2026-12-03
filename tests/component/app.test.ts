@@ -5,7 +5,7 @@ import { createAppRouter } from "../../src/router";
 import { serveCatalogue } from "../helpers/component-catalogue";
 import { freshPinia, freshStorage, stubResizeObserver } from "../helpers/component-dom";
 import { installFakeEditor } from "../helpers/component-editor";
-import { rootElement } from "../helpers/component-queries";
+import { brandMarkName, rootElement } from "../helpers/component-queries";
 
 vi.mock("../../src/api/client");
 vi.mock("../../src/editor/setup");
@@ -48,7 +48,7 @@ describe("App", () => {
     );
     expect(landmarks).toEqual(["HEADER", "MAIN", "FOOTER"]);
     expect(wrapper.get("main").find('[role="toolbar"]').exists()).toBe(true);
-    expect(wrapper.findAll("h1").map((heading) => heading.text())).toEqual(["md2"]);
+    expect(wrapper.findAll("h1").map((heading) => brandMarkName(heading.element))).toEqual(["md2"]);
   });
 
   it("fills the viewport height with the converter on wide screens", async () => {

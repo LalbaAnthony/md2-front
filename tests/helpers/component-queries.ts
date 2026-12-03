@@ -27,6 +27,14 @@ const visibleToAssistiveTechnology = (element: Element): Element => {
 export const accessibleName = (element: Element): string =>
   element.getAttribute("aria-label") ?? normalizedText(visibleToAssistiveTechnology(element));
 
+export const brandMarkName = (container: Element): string | null => {
+  const marks = container.querySelectorAll('svg[role="img"]');
+  if (marks.length !== 1) {
+    throw new Error(`Expected one brand mark, found ${String(marks.length)}.`);
+  }
+  return marks[0]?.getAttribute("aria-label") ?? null;
+};
+
 export const buttonNames = (root: Element): string[] =>
   Array.from(root.querySelectorAll("button"), accessibleName);
 

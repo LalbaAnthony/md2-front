@@ -3,7 +3,12 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import AppHeader from "../../src/components/AppHeader.vue";
 import { freshPinia, freshStorage, stubMatchMedia } from "../helpers/component-dom";
 import { memoryRouter } from "../helpers/component-router";
-import { normalizedText, selectLabelled, rootElement } from "../helpers/component-queries";
+import {
+  brandMarkName,
+  normalizedText,
+  selectLabelled,
+  rootElement,
+} from "../helpers/component-queries";
 
 enableAutoUnmount(afterEach);
 
@@ -21,33 +26,46 @@ describe("AppHeader", () => {
     stubMatchMedia([]);
   });
 
-  it("makes the md2 wordmark the focusable h1 of the converter", async () => {
+  it("makes the md2 brand mark the focusable h1 of the converter (ADR 0004)", async () => {
     const { wrapper } = await mountHeader("/");
     const heading = wrapper.get("h1");
-    expect(heading.text()).toBe("md2");
+    expect(brandMarkName(heading.element)).toBe("md2");
+    expect(normalizedText(heading.element)).toBe("");
     expect(heading.attributes("tabindex")).toBe("-1");
     expect(wrapper.find("a").exists()).toBe(false);
   });
 
   it.each(["/legal", "/privacy", "/missing"])(
-    "turns the wordmark into a link to the converter on %s",
+    "turns the brand mark into a link to the converter on %s (ADR 0004)",
     async (path) => {
       const { wrapper } = await mountHeader(path);
       expect(wrapper.find("h1").exists()).toBe(false);
       const link = wrapper.get("a");
-      expect(normalizedText(link.element)).toBe("md2");
+      expect(brandMarkName(link.element)).toBe("md2");
       expect(link.attributes("href")).toBe("/");
     },
   );
 
-  it("switches the wordmark when the route changes", async () => {
+  it("switches the brand mark when the route changes", async () => {
     const { router, wrapper } = await mountHeader("/");
     await router.push("/privacy");
     await flushPromises();
     expect(wrapper.find("h1").exists()).toBe(false);
     await router.push("/");
     await flushPromises();
-    expect(wrapper.get("h1").text()).toBe("md2");
+    expect(brandMarkName(wrapper.get("h1").element)).toBe("md2");
+  });
+
+  it("draws the brand mark with the brand tokens (ADR 0004)", async () => {
+    const { wrapper } = await mountHeader("/");
+    const shapes = Array.from(wrapper.get("h1").element.querySelectorAll("rect, path"), (shape) =>
+      shape.getAttribute("class"),
+    );
+    expect(shapes).toEqual([
+      "fill-brand-tile stroke-brand-edge",
+      "fill-brand-letter",
+      "fill-brand-digit",
+    ]);
   });
 
   it("shows the tagline and the appearance field", async () => {

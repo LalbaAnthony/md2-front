@@ -21,6 +21,7 @@
     "test:unit": "vitest run tests/unit tests/component tests/architecture",
     "test:e2e": "playwright test",
     "test:watch": "vitest",
+    "brand:assets": "node tools/generate-brand-assets.mjs",
     "prepare": "node tools/install-git-hooks.mjs"
   },
   "dependencies": {
