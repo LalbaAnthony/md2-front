@@ -5,7 +5,7 @@ import { LINE_NUMBERS_QUERY } from "../../../src/constants";
 import { markdownHighlighting } from "../../../src/editor/highlight";
 import { createMarkdownEditor } from "../../../src/editor/setup";
 import { dragEvent, fileDataTransfer } from "../../helpers/component-dom";
-import { stubMatchMedia } from "../../helpers/unit-dom";
+import { appendCspNonceMeta, stubMatchMedia } from "../../helpers/unit-dom";
 
 const FILE_READ_SETTLE_MS = 50;
 
@@ -128,6 +128,20 @@ describe("createMarkdownEditor", () => {
     expect(view.state.facet(EditorView.darkTheme)).toBe(true);
     controller.setDark(false);
     expect(view.state.facet(EditorView.darkTheme)).toBe(false);
+    controller.destroy();
+  });
+
+  it("gives its style element the nonce nginx put in the page", () => {
+    const meta = appendCspNonceMeta("4f2a9c1be07d43e58a6b0c9d1e2f3a4b");
+    const { view, controller } = createEditor("word");
+    expect(view.state.facet(EditorView.cspNonce)).toBe("4f2a9c1be07d43e58a6b0c9d1e2f3a4b");
+    controller.destroy();
+    meta.remove();
+  });
+
+  it("sets no nonce when the page carries none", () => {
+    const { view, controller } = createEditor("word");
+    expect(view.state.facet(EditorView.cspNonce)).toBe("");
     controller.destroy();
   });
 

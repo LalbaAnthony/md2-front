@@ -40,6 +40,9 @@ export const WIDE_LAYOUT_QUERY = "(min-width: 1024px)";
 export const LINE_NUMBERS_QUERY = "(min-width: 640px)";
 export const DARK_SCHEME_QUERY = "(prefers-color-scheme: dark)";
 
+export const CSP_NONCE_SELECTOR = 'meta[property="csp-nonce"]';
+export const CSP_NONCE_PLACEHOLDER = "__CSP_NONCE__";
+
 export const MARKDOWN_FILE_ACCEPT = ".md,.markdown,.mdown,.txt,text/markdown,text/plain";
 export const FALLBACK_FILE_BASENAME = "document";
 

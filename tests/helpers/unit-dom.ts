@@ -93,6 +93,15 @@ export const dragEvent = (
   return event;
 };
 
+export const appendCspNonceMeta = (nonce: string): HTMLMetaElement => {
+  const meta = document.createElement("meta");
+  meta.setAttribute("property", "csp-nonce");
+  meta.setAttribute("nonce", "");
+  Object.defineProperty(meta, "nonce", { value: nonce, configurable: true });
+  document.head.append(meta);
+  return meta;
+};
+
 export const stubElementWidths = (
   element: HTMLElement,
   scrollWidth: () => number,

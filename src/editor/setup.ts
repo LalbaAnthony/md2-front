@@ -7,6 +7,7 @@ import type { Extension } from "@codemirror/state";
 import { drawSelection, EditorView, keymap, lineNumbers, placeholder } from "@codemirror/view";
 import { LINE_NUMBERS_QUERY } from "../constants";
 import type { EditorCommandId, EditorController, EditorSetupOptions } from "../types/editor";
+import { readCspNonce } from "../validation/csp-nonce";
 import { commandTransaction } from "./commands";
 import { markdownHighlighting } from "./highlight";
 import { markdownShortcuts } from "./keymap";
@@ -23,6 +24,9 @@ const CONTENT_ATTRIBUTES = {
 
 const lineNumbersFor = (visible: boolean): Extension => (visible ? lineNumbers() : []);
 
+const cspNonceFor = (nonce: string | null): Extension =>
+  nonce === null ? [] : EditorView.cspNonce.of(nonce);
+
 const leaveFileDropsToTheDropZone = EditorView.domEventHandlers({
   drop: (event) => event.dataTransfer?.types.includes(FILES_DRAG_TYPE) ?? false,
 });
@@ -35,6 +39,7 @@ export const createMarkdownEditor = (options: EditorSetupOptions): EditorControl
   const state = EditorState.create({
     doc: options.initialText,
     extensions: [
+      cspNonceFor(readCspNonce(options.parent.ownerDocument)),
       markdownShortcuts(options.onConvertShortcut),
       leaveFileDropsToTheDropZone,
       history(),

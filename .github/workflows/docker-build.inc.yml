@@ -139,6 +139,40 @@ jobs:
           check_security_headers "/healthz"
           exit "${FAILED}"
 
+      - name: Check the per-response style nonce
+        run: |
+          set -euo pipefail
+          FAILED=0
+          PREVIOUS_NONCE=""
+          check_nonce() {
+            local path="$1" headers body nonce
+            headers="$(mktemp)"
+            body="$(mktemp)"
+            curl --fail --silent --show-error --dump-header "${headers}" --output "${body}" "${BASE_URL}${path}"
+            nonce="$(tr -d '\r' < "${headers}" \
+              | awk 'index(tolower($0), "content-security-policy:") == 1' \
+              | grep -o "'nonce-[A-Za-z0-9+/_=-]*'" \
+              | sed -e "s/^'nonce-//" -e "s/'\$//" || true)"
+            if [ -z "${nonce}" ]; then
+              echo "::error::${path}: the Content-Security-Policy carries no style nonce."
+              FAILED=1
+              return
+            fi
+            if ! grep -qF "<meta property=\"csp-nonce\" nonce=\"${nonce}\"" "${body}"; then
+              echo "::error::${path}: the csp-nonce meta element does not carry the nonce of the header."
+              FAILED=1
+            fi
+            if [ "${nonce}" = "${PREVIOUS_NONCE}" ]; then
+              echo "::error::${path}: the nonce did not change between two responses."
+              FAILED=1
+            fi
+            PREVIOUS_NONCE="${nonce}"
+          }
+          check_nonce "/"
+          check_nonce "/"
+          check_nonce "/legal"
+          exit "${FAILED}"
+
       - name: Stop the production image
         if: always()
         run: docker rm --force "${CONTAINER}" || true
