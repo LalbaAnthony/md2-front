@@ -44,6 +44,8 @@ nginx sends these headers on every response, error responses included:
 
 `apache.conf` is the reference virtual host for `md2.dev-it.app`, maintained by hand and not deployed by CI. Port 80 serves the Certbot ACME webroot and redirects everything else to HTTPS with a 301. Port 443 terminates TLS (Let's Encrypt, TLS 1.2 and above, HTTP/2), sets `Strict-Transport-Security`, and proxies `/` to `http://127.0.0.1:4346/`. Required modules: `http2 ssl rewrite proxy proxy_http headers`.
 
+Apache writes `md2-front_access.log` in the `combined` format, with the client IP address. The privacy page states a retention of 14 days for it (ADR 0003): logrotate on the host must keep no more, which `daily` with `rotate 13` in `/etc/logrotate.d/apache2` does.
+
 `4346` is `FRONT_PORT`, distinct from the API's `4345`. It is recorded in `apache.conf`, `.env.prod.example` and the `ENV_PROD` secret: keep the three in sync when changing any of them. Apache sets no other security header, so the headers of nginx reach the browser unchanged.
 
 ## Continuous deployment
