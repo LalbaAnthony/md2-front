@@ -12,7 +12,7 @@ const TILE_RADIUS = 6;
 const MASKABLE_GLYPH_SCALE = 0.8;
 const SOCIAL_WIDTH = 1200;
 const SOCIAL_HEIGHT = 630;
-const SOCIAL_TAGLINE = "Convert Markdown into styled Word documents.";
+const SOCIAL_TAGLINE = "Convert Markdown into styled documents.";
 const SOCIAL_HOST = "md2.dev-it.app";
 
 const GLYPH_PATTERN = /<path d="([^"]+)" fill="(#[0-9a-f]{6})"\/>/g;

@@ -1,6 +1,6 @@
 # md2-front
 
-Browser application converting Markdown into styled Word documents through `md2-api`. Anonymous, single screen, static, TypeScript and Vue.
+Browser application converting Markdown into styled documents through `md2-api`. Anonymous, single screen, static, TypeScript and Vue.
 
 Part of MD2, three repositories kept side by side in the same parent directory: `md2-api` (the conversion service), `md2-front` (this application) and `md2-project` (the specifications). The binding specification is `../md2-project/front/specifications.md`.
 

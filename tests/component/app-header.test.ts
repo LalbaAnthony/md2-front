@@ -12,8 +12,6 @@ import {
 
 enableAutoUnmount(afterEach);
 
-const TAGLINE = "Convert Markdown into styled Word documents.";
-
 const mountHeader = async (path: string) => {
   const router = await memoryRouter(path);
   const wrapper = mount(AppHeader, { global: { plugins: [freshPinia(), router] } });
@@ -68,10 +66,11 @@ describe("AppHeader", () => {
     ]);
   });
 
-  it("shows the tagline and the appearance field", async () => {
+  it("shows the appearance field and no tagline", async () => {
     const { wrapper } = await mountHeader("/");
     expect(rootElement(wrapper).tagName).toBe("HEADER");
-    expect(wrapper.text()).toContain(TAGLINE);
+    expect(wrapper.find("p").exists()).toBe(false);
+    expect(wrapper.text()).not.toContain("Convert Markdown");
     expect(selectLabelled(rootElement(wrapper), "Appearance")).toBeInstanceOf(HTMLSelectElement);
   });
 });
