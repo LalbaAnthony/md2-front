@@ -3,14 +3,11 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import AppHeader from "../../src/components/AppHeader.vue";
 import { freshPinia, freshStorage, stubMatchMedia } from "../helpers/component-dom";
 import { memoryRouter } from "../helpers/component-router";
-import {
-  brandMarkName,
-  normalizedText,
-  selectLabelled,
-  rootElement,
-} from "../helpers/component-queries";
+import { brandMarkName, normalizedText, rootElement } from "../helpers/component-queries";
 
 enableAutoUnmount(afterEach);
+
+const TAGLINE = "Convert Markdown into styled documents.";
 
 const mountHeader = async (path: string) => {
   const router = await memoryRouter(path);
@@ -66,11 +63,10 @@ describe("AppHeader", () => {
     ]);
   });
 
-  it("shows the appearance field and no tagline", async () => {
-    const { wrapper } = await mountHeader("/");
+  it.each(["/", "/legal"])("shows the tagline and no appearance field on %s", async (path) => {
+    const { wrapper } = await mountHeader(path);
     expect(rootElement(wrapper).tagName).toBe("HEADER");
-    expect(wrapper.find("p").exists()).toBe(false);
-    expect(wrapper.text()).not.toContain("Convert Markdown");
-    expect(selectLabelled(rootElement(wrapper), "Appearance")).toBeInstanceOf(HTMLSelectElement);
+    expect(wrapper.get("p").text()).toBe(TAGLINE);
+    expect(wrapper.find("select").exists()).toBe(false);
   });
 });

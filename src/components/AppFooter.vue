@@ -2,6 +2,7 @@
 import { ExternalLinkIcon } from "@lucide/vue";
 import { requireAppConfig } from "../config";
 import { API_REPOSITORY_URL, FRONT_REPOSITORY_URL } from "../constants";
+import AppearanceField from "./AppearanceField.vue";
 
 const config = requireAppConfig();
 const versionText = `Version ${config.appVersion} (${config.appCommit})`;
@@ -11,7 +12,7 @@ const NAVIGATION_LINK =
 </script>
 
 <template>
-  <footer class="border-t border-border bg-surface-raised px-4 py-4 text-sm">
+  <footer class="border-t border-border bg-surface-raised px-4 py-3 text-sm">
     <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
       <nav aria-label="Site">
         <ul class="flex flex-wrap items-center gap-x-6 gap-y-1">
@@ -22,20 +23,33 @@ const NAVIGATION_LINK =
             <RouterLink to="/privacy" :class="NAVIGATION_LINK">Privacy</RouterLink>
           </li>
           <li>
-            <a :href="FRONT_REPOSITORY_URL" rel="noopener noreferrer" :class="NAVIGATION_LINK">
+            <a
+              :href="FRONT_REPOSITORY_URL"
+              target="_blank"
+              rel="noopener noreferrer"
+              :class="NAVIGATION_LINK"
+            >
               Source code of md2-front<span class="sr-only"> (opens GitHub)</span>
               <ExternalLinkIcon class="size-4" aria-hidden="true" />
             </a>
           </li>
           <li>
-            <a :href="API_REPOSITORY_URL" rel="noopener noreferrer" :class="NAVIGATION_LINK">
+            <a
+              :href="API_REPOSITORY_URL"
+              target="_blank"
+              rel="noopener noreferrer"
+              :class="NAVIGATION_LINK"
+            >
               Source code of md2-api<span class="sr-only"> (opens GitHub)</span>
               <ExternalLinkIcon class="size-4" aria-hidden="true" />
             </a>
           </li>
         </ul>
       </nav>
-      <p class="text-text-muted">{{ versionText }}</p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <AppearanceField />
+        <p class="text-text-muted">{{ versionText }}</p>
+      </div>
     </div>
   </footer>
 </template>

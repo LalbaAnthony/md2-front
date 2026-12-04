@@ -1,15 +1,16 @@
 import { enableAutoUnmount, flushPromises, mount } from "@vue/test-utils";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import AppFooter from "../../src/components/AppFooter.vue";
 import { API_REPOSITORY_URL, FRONT_REPOSITORY_URL } from "../../src/constants";
+import { freshPinia, freshStorage, stubMatchMedia } from "../helpers/component-dom";
 import { memoryRouter } from "../helpers/component-router";
-import { normalizedText, rootElement } from "../helpers/component-queries";
+import { normalizedText, rootElement, selectLabelled } from "../helpers/component-queries";
 
 enableAutoUnmount(afterEach);
 
 const mountFooter = async () => {
   const router = await memoryRouter("/");
-  const wrapper = mount(AppFooter, { global: { plugins: [router] } });
+  const wrapper = mount(AppFooter, { global: { plugins: [freshPinia(), router] } });
   return { router, wrapper };
 };
 
@@ -24,6 +25,11 @@ const linkNamed = (root: Element, name: string): HTMLAnchorElement => {
 };
 
 describe("AppFooter", () => {
+  beforeEach(() => {
+    freshStorage();
+    stubMatchMedia([]);
+  });
+
   it("is a footer holding a navigation landmark labelled Site", async () => {
     const { wrapper } = await mountFooter();
     expect(rootElement(wrapper).tagName).toBe("FOOTER");
@@ -46,13 +52,20 @@ describe("AppFooter", () => {
   it.each([
     ["Source code of md2-front (opens GitHub)", FRONT_REPOSITORY_URL],
     ["Source code of md2-api (opens GitHub)", API_REPOSITORY_URL],
-  ])("links %s to its repository, in the same tab, with the external icon", async (name, url) => {
+  ])("links %s to its repository, in a new tab, with the external icon", async (name, url) => {
     const { wrapper } = await mountFooter();
     const link = linkNamed(rootElement(wrapper), name);
     expect(link.getAttribute("href")).toBe(url);
-    expect(link.getAttribute("target")).toBeNull();
+    expect(link.getAttribute("target")).toBe("_blank");
     expect(link.getAttribute("rel")).toBe("noopener noreferrer");
     expect(link.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+  });
+
+  it("holds the appearance field outside the Site navigation", async () => {
+    const { wrapper } = await mountFooter();
+    const select = selectLabelled(rootElement(wrapper), "Appearance");
+    expect(select).toBeInstanceOf(HTMLSelectElement);
+    expect(select.closest("nav")).toBeNull();
   });
 
   it("shows the version and the commit of the build", async () => {

@@ -10,8 +10,6 @@ test.describe("keyboard only", () => {
     await expect(page.getByText(/^Known limitations/)).toHaveCount(0);
 
     await page.keyboard.press("Tab");
-    await expect(page.getByRole("combobox", { name: "Appearance" })).toBeFocused();
-    await page.keyboard.press("Tab");
     await expect(toolbar.getByRole("button", { name: "Bold", exact: true })).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(editor).toBeFocused();

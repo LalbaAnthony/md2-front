@@ -51,9 +51,10 @@ describe("App", () => {
     expect(wrapper.findAll("h1").map((heading) => brandMarkName(heading.element))).toEqual(["md2"]);
   });
 
-  it("fills the viewport height with the converter on wide screens", async () => {
+  it("fits the header, the converter and the footer in the viewport height on wide screens", async () => {
     const { wrapper } = await mountApp("/");
     expect(frame(wrapper).classList.contains("lg:h-dvh")).toBe(true);
+    expect(wrapper.get("footer").element.parentElement).toBe(frame(wrapper));
     expect(wrapper.get("main").classes()).toContain("lg:min-h-0");
   });
 
@@ -66,8 +67,9 @@ describe("App", () => {
     expect(wrapper.get("main h1").text()).toBe(heading);
     expect(wrapper.findAll("h1")).toHaveLength(1);
     expect(wrapper.get("header a").attributes("href")).toBe("/");
-    expect(frame(wrapper).classList.contains("flex-1")).toBe(true);
+    expect(frame(wrapper).classList.contains("min-h-dvh")).toBe(true);
     expect(frame(wrapper).classList.contains("lg:h-dvh")).toBe(false);
+    expect(wrapper.get("main").classes()).toContain("flex-1");
     expect(wrapper.get("main").classes()).not.toContain("lg:min-h-0");
   });
 

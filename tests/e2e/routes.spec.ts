@@ -79,17 +79,32 @@ test.describe("routes", () => {
     await expect(page.getByRole("heading", { level: 1, name: "md2" })).toBeFocused();
   });
 
-  test("the footer links to the sources on GitHub and shows the version", async ({ page }) => {
+  test("the footer links to the sources on GitHub in a new tab and shows the version", async ({
+    page,
+  }) => {
     await mockApi(page);
     await openConverter(page);
     const site = page.getByRole("navigation", { name: "Site" });
+    const frontSource = site.getByRole("link", { name: "Source code of md2-front (opens GitHub)" });
+    const apiSource = site.getByRole("link", { name: "Source code of md2-api (opens GitHub)" });
 
-    await expect(
-      site.getByRole("link", { name: "Source code of md2-front (opens GitHub)" }),
-    ).toHaveAttribute("href", "https://github.com/LalbaAnthony/md2-front");
-    await expect(
-      site.getByRole("link", { name: "Source code of md2-api (opens GitHub)" }),
-    ).toHaveAttribute("href", "https://github.com/LalbaAnthony/md2-api");
+    await expect(frontSource).toHaveAttribute("href", "https://github.com/LalbaAnthony/md2-front");
+    await expect(frontSource).toHaveAttribute("target", "_blank");
+    await expect(apiSource).toHaveAttribute("href", "https://github.com/LalbaAnthony/md2-api");
+    await expect(apiSource).toHaveAttribute("target", "_blank");
     await expect(page.getByRole("contentinfo")).toContainText("Version 0.1.0 (local)");
+  });
+
+  test("the header shows the tagline and the footer holds the appearance field", async ({
+    page,
+  }) => {
+    await mockApi(page);
+    await openConverter(page);
+
+    await expect(page.getByRole("banner")).toContainText("Convert Markdown into styled documents.");
+    await expect(page.getByRole("banner").getByRole("combobox")).toHaveCount(0);
+    await expect(
+      page.getByRole("contentinfo").getByRole("combobox", { name: "Appearance" }),
+    ).toBeVisible();
   });
 });
