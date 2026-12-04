@@ -1,5 +1,5 @@
 import { enableAutoUnmount, mount } from "@vue/test-utils";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { h } from "vue";
 import BaseDialog from "../../src/components/BaseDialog.vue";
 import { buttonNames, rootElement } from "../helpers/component-queries";
@@ -30,6 +30,24 @@ const dialogElement = (wrapper: ReturnType<typeof mountDialog>): HTMLDialogEleme
     throw new Error("BaseDialog renders no dialog element");
   }
   return element;
+};
+
+const DIALOG_BOX = new DOMRect(100, 100, 400, 300);
+const BACKDROP_POINT: MouseEventInit = { clientX: 20, clientY: 20 };
+const INSIDE_POINT: MouseEventInit = { clientX: 300, clientY: 250 };
+
+const placedDialog = (wrapper: ReturnType<typeof mountDialog>): HTMLDialogElement => {
+  const element = dialogElement(wrapper);
+  vi.spyOn(element, "getBoundingClientRect").mockReturnValue(DIALOG_BOX);
+  return element;
+};
+
+const press = (target: Element, point: MouseEventInit): void => {
+  target.dispatchEvent(new PointerEvent("pointerdown", { ...point, bubbles: true }));
+};
+
+const release = (target: Element, point: MouseEventInit): void => {
+  target.dispatchEvent(new MouseEvent("click", { ...point, bubbles: true }));
 };
 
 const openFromOpener = async (wrapper: ReturnType<typeof mountDialog>): Promise<void> => {
@@ -94,6 +112,43 @@ describe("BaseDialog", () => {
     expect(event.defaultPrevented).toBe(true);
     expect(wrapper.emitted("close")).toHaveLength(1);
     expect(dialogElement(wrapper).open).toBe(true);
+  });
+
+  it("asks to close on a click on the backdrop and leaves the closing to its parent", () => {
+    const wrapper = mountDialog({ open: true });
+    const dialog = placedDialog(wrapper);
+    press(dialog, BACKDROP_POINT);
+    release(dialog, BACKDROP_POINT);
+    expect(wrapper.emitted("close")).toHaveLength(1);
+    expect(dialog.open).toBe(true);
+  });
+
+  it("stays open on a click inside its box", () => {
+    const wrapper = mountDialog({ open: true });
+    const dialog = placedDialog(wrapper);
+    press(dialog, INSIDE_POINT);
+    release(dialog, INSIDE_POINT);
+    const field = wrapper.get("input").element;
+    press(field, INSIDE_POINT);
+    release(field, INSIDE_POINT);
+    expect(wrapper.emitted("close")).toBeUndefined();
+  });
+
+  it("stays open when a press inside ends on the backdrop", () => {
+    const wrapper = mountDialog({ open: true });
+    const dialog = placedDialog(wrapper);
+    press(wrapper.get("input").element, INSIDE_POINT);
+    release(dialog, BACKDROP_POINT);
+    expect(wrapper.emitted("close")).toBeUndefined();
+  });
+
+  it("stays open when a press on the backdrop ends inside, and forgets that press", () => {
+    const wrapper = mountDialog({ open: true });
+    const dialog = placedDialog(wrapper);
+    press(dialog, BACKDROP_POINT);
+    release(dialog, INSIDE_POINT);
+    release(dialog, BACKDROP_POINT);
+    expect(wrapper.emitted("close")).toBeUndefined();
   });
 
   it("returns the focus to the element that opened it", async () => {

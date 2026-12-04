@@ -14,6 +14,8 @@ import type { RemoteFailureCase, UrlRewriteCase } from "../types/e2e";
 
 const README = "# Remote readme\n\nFetched from a URL.";
 const OK_REPLY = { kind: "body", status: 200, body: README } as const;
+const BACKDROP_X = 4;
+const BACKDROP_Y = 4;
 
 const REWRITE_CASES: readonly UrlRewriteCase[] = [
   {
@@ -192,5 +194,28 @@ test.describe("opening a URL", () => {
     await expect(second.field).toHaveValue("");
     await page.keyboard.press("Escape");
     await expect(second.dialog).toBeHidden();
+  });
+
+  test("a click on the backdrop closes the dialog, a drag from the field to it does not", async ({
+    page,
+  }) => {
+    await mockApi(page);
+    const { toolbar } = await openConverter(page);
+    const { dialog, field } = await openUrlDialog(page);
+
+    await field.fill("https://example.com/notes.md");
+    const fieldBox = await field.boundingBox();
+    if (fieldBox === null) {
+      throw new Error("The URL field has no box.");
+    }
+    await page.mouse.move(fieldBox.x + fieldBox.width / 2, fieldBox.y + fieldBox.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(BACKDROP_X, BACKDROP_Y);
+    await page.mouse.up();
+    await expect(dialog).toBeVisible();
+
+    await page.mouse.click(BACKDROP_X, BACKDROP_Y);
+    await expect(dialog).toBeHidden();
+    await expect(toolbar.getByRole("button", { name: "Open URL" })).toBeFocused();
   });
 });

@@ -45,6 +45,34 @@ const onCancel = (event: Event): void => {
   emit("close");
 };
 
+let pressStartedOnBackdrop = false;
+
+const isOnBackdrop = (event: MouseEvent): boolean => {
+  const element = dialog.value;
+  if (element === null || event.target !== element) {
+    return false;
+  }
+  const box = element.getBoundingClientRect();
+  return (
+    event.clientX < box.left ||
+    event.clientX > box.right ||
+    event.clientY < box.top ||
+    event.clientY > box.bottom
+  );
+};
+
+const onPointerDown = (event: PointerEvent): void => {
+  pressStartedOnBackdrop = isOnBackdrop(event);
+};
+
+const onClick = (event: MouseEvent): void => {
+  const startedOnBackdrop = pressStartedOnBackdrop;
+  pressStartedOnBackdrop = false;
+  if (startedOnBackdrop && isOnBackdrop(event)) {
+    emit("close");
+  }
+};
+
 watch(
   () => props.open,
   (open) => {
@@ -73,6 +101,8 @@ onBeforeUnmount(() => {
     class="m-auto hidden w-full flex-col rounded-overlay border border-border bg-surface-raised p-0 text-text shadow-overlay open:flex"
     :class="props.wide ? 'max-w-2xl' : 'max-w-lg'"
     @cancel="onCancel"
+    @pointerdown="onPointerDown"
+    @click="onClick"
   >
     <div class="flex items-start justify-between gap-4 border-b border-border px-5 py-3">
       <h2 :id="titleId" class="pt-2 text-lg font-semibold">{{ props.title }}</h2>

@@ -99,7 +99,7 @@ Opening a file (button, drop) or a URL replaces the document directly when it is
 ## Interface conventions
 
 - `BaseButton.vue` is the only button. Its disabled and busy states use `aria-disabled` and `aria-busy` on a native `<button>` that stays focusable, so the reason linked by `aria-describedby` stays reachable with the keyboard; a click on an inactive button does nothing.
-- `BaseDialog.vue` wraps the native `<dialog>` with `showModal()`. It records the element that had the focus when it opened and gives the focus back on close, unless something else took it in the meantime (the editor after a confirmed replacement).
+- `BaseDialog.vue` wraps the native `<dialog>` with `showModal()`. It records the element that had the focus when it opened and gives the focus back on close, unless something else took it in the meantime (the editor after a confirmed replacement). `Escape`, the close control and a click on the backdrop emit `close` and leave the closing to the parent; a click counts as on the backdrop only when the press and the release both land outside the dialog's box, so a selection dragged out of a field closes nothing.
 - The toolbar is one ARIA toolbar with a roving `tabindex`. `use-toolbar-overflow.ts` hides formatting buttons from the end, one at a time, until the row fits, and the "More actions" button lists them in a menu built on the `popover` attribute.
 - Tooltips (`BaseTooltip.vue`) appear on hover and focus, close on `Escape`, and are referenced by `aria-describedby` only when they carry a keyboard shortcut; the button's accessible name is its `aria-label`.
 - After every client-side navigation, the router resets the scroll position, sets `document.title` from the route meta and moves the focus to the view's `h1`.
