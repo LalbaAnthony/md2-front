@@ -1,7 +1,7 @@
 import { enableAutoUnmount, flushPromises, mount } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import AppFooter from "../../src/components/AppFooter.vue";
-import { API_REPOSITORY_URL, FRONT_REPOSITORY_URL } from "../../src/constants";
+import { API_REPOSITORY_URL, FRONT_REPOSITORY_URL, PORTFOLIO_URL } from "../../src/constants";
 import { freshPinia, freshStorage, stubMatchMedia } from "../helpers/component-dom";
 import { memoryRouter } from "../helpers/component-router";
 import { normalizedText, rootElement, selectLabelled } from "../helpers/component-queries";
@@ -71,5 +71,20 @@ describe("AppFooter", () => {
   it("shows the version and the commit of the build", async () => {
     const { wrapper } = await mountFooter();
     expect(wrapper.get("p").text()).toBe("Version 0.1.0 (local)");
+  });
+
+  it("credits Anthony Lalba with a link to the portfolio, in a new tab, with the external icon", async () => {
+    const { wrapper } = await mountFooter();
+    const link = linkNamed(rootElement(wrapper), "Anthony Lalba (opens portfolio)");
+    const paragraph = link.closest("p");
+    if (paragraph === null) {
+      throw new Error("The portfolio link is not inside a paragraph.");
+    }
+    expect(normalizedText(paragraph)).toBe("Made by Anthony Lalba (opens portfolio)");
+    expect(paragraph.closest("nav")).toBeNull();
+    expect(link.getAttribute("href")).toBe(PORTFOLIO_URL);
+    expect(link.getAttribute("target")).toBe("_blank");
+    expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+    expect(link.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
   });
 });

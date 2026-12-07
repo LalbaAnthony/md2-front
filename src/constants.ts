@@ -35,6 +35,7 @@ export const CONVERT_PATH = "/v1/convert";
 
 export const FRONT_REPOSITORY_URL = "https://github.com/LalbaAnthony/md2-front";
 export const API_REPOSITORY_URL = "https://github.com/LalbaAnthony/md2-api";
+export const PORTFOLIO_URL = "https://anthonylalba.com/";
 
 export const WIDE_LAYOUT_QUERY = "(min-width: 1024px)";
 export const LINE_NUMBERS_QUERY = "(min-width: 640px)";

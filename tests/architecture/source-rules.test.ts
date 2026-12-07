@@ -32,6 +32,7 @@ const ABSOLUTE_URL_PATTERN = /https?:\/\/[a-z0-9][^\s"'`)\]]*/gi;
 const ALLOWED_ABSOLUTE_URLS: readonly string[] = [
   "https://github.com/LalbaAnthony/md2-front",
   "https://github.com/LalbaAnthony/md2-api",
+  "https://anthonylalba.com/",
 ];
 const CONTENT_URL_FILES: readonly string[] = [
   "src/content/sample.md",
